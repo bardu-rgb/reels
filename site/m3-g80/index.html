@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>M3 G80 negru mat</title>
+<meta name="claude:search" content="Pagină-omagiu interactivă pentru BMW M3 G80 în negru mat cu pachet complet de carbon, modelat și randat în Blender. Rotești mașina la 360 de grade, atingi puncte pe caroserie ca să vezi specificația, turezi motorul S58 ținând apăsat și ceri replici de laudă. Aspect întunecat, de lux, cu panouri de sticlă lichidă. Configurator, showroom 3D, car showcase.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060607;--ink:#eeece8;--dim:#a9a7a3;--line:#ffffff1f;--gold:#d3a263;--drl:#ffd45a;--r:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:400 17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-stretch:118%;font-weight:750;line-height:1.05;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,4.3vw,52px)}h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:21px}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--drl);outline-offset:3px}
+.in{width:min(1240px,100%);margin:auto;padding-inline:max(20px,4vw)}
+
+/* sticla */
+.glass{position:relative;border-radius:var(--r);isolation:isolate;
+ background:linear-gradient(145deg,#ffffff1a,#ffffff06 42%,#ffffff0e),#08080a57;
+ -webkit-backdrop-filter:blur(14px) saturate(1.6) brightness(.72);backdrop-filter:blur(14px) saturate(1.6) brightness(.72);
+ box-shadow:0 24px 60px -18px #000c,inset 0 1px 0 #ffffff38,inset 0 -1px 0 #ffffff12,inset 0 0 26px #ffffff0c}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;
+ background:radial-gradient(220px circle at var(--mx,20%) var(--my,0%),#fff,#ffffff40 45%,#ffffff12 75%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;z-index:-1;
+ background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),#ffffff2e,transparent 70%)}
+.glass:hover::after{opacity:1}
+@media(prefers-reduced-transparency:reduce){.glass{background:#1b1c1ff2;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* bara */
+nav{position:fixed;z-index:20;top:14px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+nav .glass{--r:99px;pointer-events:auto;display:flex;align-items:center;gap:2px;padding:5px}
+nav a{display:grid;place-items:center;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:550;transition:background .25s}
+nav a:hover{background:#ffffff1f}
+nav a.m{gap:9px;grid-auto-flow:column;font-weight:800;font-stretch:118%}
+.m i{width:17px;height:15px;transform:skewX(-14deg);background:linear-gradient(90deg,#3f8fd9 33%,#1b2f7a 33% 66%,#e2231a 66%)}
+
+/* erou */
+#hero{position:relative;height:max(640px,min(100svh,940px));overflow:clip;background:linear-gradient(180deg,transparent 48%,var(--bg) 66%),radial-gradient(75% 60% at 50% 42%,#26272c,#101013 58%,var(--bg) 88%)}
+#big{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:9vh;font-stretch:125%;font-weight:900;font-size:min(35vw,520px);line-height:.8;letter-spacing:-.05em;color:transparent;background:linear-gradient(180deg,#5a5c62 12%,#2a2b2f 48%,#0b0b0d 74%);-webkit-background-clip:text;background-clip:text;user-select:none;will-change:transform}
+#stage{position:absolute;left:50%;top:50%;width:max(100%,820px);max-width:1440px;aspect-ratio:16/9;transform:translate(-50%,-43%)}
+#cv{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#cv:active{cursor:grabbing}
+.hs{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;padding:0;display:grid;place-items:center;transition:opacity .25s}
+.hs b{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffffff30,0 0 18px #fff9;transition:transform .3s,background .3s}
+.hs::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid #fff9;animation:ping 2.8s infinite cubic-bezier(.2,.6,.3,1)}
+.hs:hover b,.hs.on b{transform:scale(1.35);background:var(--drl)}
+.hs[hidden]{display:grid;opacity:0;pointer-events:none}
+@keyframes ping{from{transform:scale(.4);opacity:.9}to{transform:scale(1.25);opacity:0}}
+#lens{position:absolute;z-index:4;width:170px;height:170px;margin:-85px;--r:50%;pointer-events:none;opacity:0;transition:opacity .3s;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 18px 40px -12px #000,inset 0 0 18px #ffffff1c,inset 0 1px 0 #ffffff66}
+#head{position:absolute;z-index:3;left:0;right:0;top:92px;pointer-events:none}
+#head p{margin-top:12px;color:#c9c7c2;max-width:60ch}
+#dock{position:absolute;z-index:6;left:0;right:0;bottom:22px;display:grid;justify-items:center;gap:12px}
+#dock .glass{--r:32px;max-width:100%;padding:7px}
+#parts{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;border-radius:26px}
+#parts::-webkit-scrollbar{display:none}
+#parts button{flex:none;scroll-snap-align:center;min-height:46px;padding:0 17px;border-radius:24px;font-size:15px;font-weight:560;transition:background .25s,color .25s}
+#parts button:hover{background:#ffffff1c}
+#parts .on{background:var(--ink);color:#0a0a0b}
+#bar{position:absolute;left:22px;right:22px;bottom:2px;height:2px;border-radius:2px;background:var(--drl);transform-origin:left;transition:transform .2s,opacity .6s .4s}
+#card{position:absolute;z-index:5;right:max(20px,4vw);bottom:112px;width:min(370px,calc(100% - 40px));padding:22px 24px;transition:opacity .3s,transform .5s cubic-bezier(.2,1.3,.4,1)}
+#card[data-off]{opacity:0;transform:translateY(16px) scale(.96);pointer-events:none}
+#card p{margin-top:8px;font-size:16px;color:#dcdad5}
+#card button{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:22px;line-height:1;border-radius:50%}
+#card button:hover{background:#ffffff22}
+#card h3{padding-right:34px}
+
+/* grila */
+.shot{position:relative;overflow:clip}
+.shot>img{display:block;width:100%;height:100%;object-fit:cover}
+#grila{min-height:min(860px,96svh);display:grid;align-items:end}
+#grila>img{position:absolute;inset:0;object-position:38% 50%}
+#grila::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--bg),transparent 18% 70%,var(--bg))}
+#grila .in{position:relative;z-index:2;margin-bottom:0;padding-block:60px;display:flex;justify-content:flex-end}
+#grila .glass{padding:30px 32px;max-width:470px}
+#grila p{margin-top:14px}
+
+/* spec */
+#spec{padding-block:clamp(96px,8vw,110px) clamp(48px,6vw,90px)}
+#spec header{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between;margin-bottom:34px}
+#spec header p{color:var(--dim);max-width:46ch}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;perspective:1400px}
+.tile{position:relative;border-radius:30px;overflow:hidden;min-height:400px;grid-column:span 5;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.9,.3,1),box-shadow .5s;box-shadow:0 0 0 1px #ffffff14}
+.tile.w{grid-column:span 7}
+.tile:hover{box-shadow:0 40px 80px -30px #000,0 0 0 1px #ffffff40}
+.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.tile:hover>img{transform:scale(1.07)}
+.tile .glass{position:absolute;left:14px;right:14px;bottom:14px;--r:20px;padding:16px 20px;transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
+.tile:hover .glass{transform:translateY(-6px)}
+.tile p{font-size:16px;color:#dedcd7;margin-top:5px}
+
+/* motor */
+#s58{position:relative;overflow:clip;background:#0b0b0d;border-block:1px solid #ffffff12}
+#s58>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:.75}
+#s58::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#060607e6,#0606078a 55%,#06060733)}
+#heat{position:absolute;inset:0;z-index:1;opacity:0;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(17% 34% at 24.5% 71%,#ffb35ce6,#ff5a1866 42%,transparent 74%),radial-gradient(19% 38% at 73% 74%,#ffb35ce6,#ff5a1866 42%,transparent 74%)}
+#s58 .in{position:relative;z-index:2;padding-block:clamp(100px,8vw,110px) clamp(60px,8vw,110px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px 56px;align-items:center}
+#s58 .t p{margin-top:16px;color:#d5d3ce}
+#rev{margin-top:28px;min-height:64px;padding:0 34px;--r:99px;font-weight:750;font-stretch:112%;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s;display:inline-block}
+#rev:active,#rev.on{transform:scale(.96)}
+#rev.on{color:var(--drl)}
+.sub{font-size:14px;color:#b5b3ae!important;margin-top:14px!important}
+#dash{padding:22px 24px 18px}
+#dash svg{display:block;width:100%;height:auto}
+#read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:14px}
+#read div{font-size:14px;color:#c4c2bd}#read b{display:block;font-size:clamp(24px,3vw,36px);font-weight:800;font-stretch:115%;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* cifre */
+#cifre{background:linear-gradient(#0605074d,#060607e8),url(s/twill.webp) 0 0/40px;padding-block:clamp(56px,7vw,96px)}
+#cifre dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:36px 0 0}
+#cifre dl div{padding:26px 24px 24px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
+#cifre dl div:hover{transform:translateY(-10px)}
+dt{order:2;margin-top:10px;color:#d3d1cc;font-size:16px}
+dd{margin:0;font-size:clamp(36px,4.6vw,60px);font-weight:850;font-stretch:112%;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+dd small{font-size:.42em;font-weight:650;letter-spacing:0;margin-left:.2em;color:var(--gold)}
+
+/* glaze */
+#glaze{position:relative;overflow:clip;min-height:760px;display:grid;align-items:center}
+#glaze>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+#glaze::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),transparent 25% 72%,var(--bg))}
+#glaze .in{position:relative;z-index:2;padding-block:90px}
+#slab{padding:clamp(26px,4vw,48px);max-width:820px;margin:auto;--r:38px}
+#line{font-size:clamp(25px,3.7vw,42px);font-weight:720;font-stretch:112%;line-height:1.16;min-height:4.7em;display:grid;align-content:center;max-width:none;margin-top:14px;transition:opacity .22s,transform .4s cubic-bezier(.2,1.2,.4,1)}
+#line.x{opacity:0;transform:translateY(14px)}
+#slab footer{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center;margin-top:22px}
+#more{min-height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:#0a0a0b;font-weight:750;transition:transform .3s cubic-bezier(.2,1.4,.4,1),background .3s}
+#more:hover{transform:translateY(-4px);background:var(--drl)}#more:active{transform:scale(.96)}
+#lvl{flex:1 1 220px}#lvl span{font-size:15px;color:#eeece8}#lvl i{display:block;height:8px;border-radius:9px;background:#ffffff24;margin-top:7px;overflow:hidden}
+#lvl i::after{content:"";display:block;height:100%;width:var(--p,8%);border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--drl));transition:width .7s cubic-bezier(.2,1.2,.4,1)}
+body>footer{border-top:1px solid #ffffff14;padding-block:36px 48px;color:var(--dim);font-size:15px}
+body>footer .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 60px}
+body>footer a{text-underline-offset:3px}
+
+@media(max-width:900px){
+ .tile,.tile.w{grid-column:span 12;min-height:360px}
+ #s58 .in{grid-template-columns:minmax(0,1fr)}
+ #cifre dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body>footer .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:620px) and (max-width:900px){.tile{grid-column:span 6}.tile.w{grid-column:span 6}}
+@media(max-width:620px){
+ #hero{height:max(620px,min(100svh,700px))}
+ nav a{padding:0 12px}
+ #stage{transform:translate(-50%,-40%);width:max(100%,520px)}
+ #big{font-size:36vw;padding-bottom:40px}
+ #card{bottom:100px;padding:18px 20px}
+ #grila{min-height:700px}#grila .in{padding-block:0 24px}#grila>img{height:62%;object-position:30% 50%}#grila .glass{padding:24px}#grila::before{height:62%}
+ #dash{padding:16px 14px}#cifre dl div{padding:20px 16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+<nav aria-label="Secțiuni"><div class="glass"><a class="m" href="#hero"><i></i>M3</a><a href="#spec">Spec</a><a href="#s58">S58</a><a href="#glaze">Glaze</a></div></nav>
+
+<main>
+<section id="hero">
+  <div id="big" aria-hidden="true">G80</div>
+  <div id="stage"><canvas id="cv" width="1440" height="810" tabindex="0" role="slider" aria-label="Rotește mașina" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas></div>
+  <div id="lens" class="glass"></div>
+  <div id="head"><div class="in"><h1>Negru mat, carbon peste tot, zero chel</h1><p>BMW M3 G80, construit în Blender. Trage de el ca să‑l învârți.</p></div></div>
+  <aside id="card" class="glass" data-off aria-live="polite"><button aria-label="Închide">×</button><h3></h3><p></p></aside>
+  <div id="dock" class="in"><div class="glass"><div id="parts" role="group" aria-label="Piese"></div><i id="bar" style="transform:scaleX(0)"></i></div></div>
+</section>
+
+<section id="grila" class="shot">
+  <img src="s/nose.webp" alt="Prim-plan cu grila verticală, farul cu lumini galbene și capota din carbon" loading="lazy">
+  <div class="in"><div class="glass"><h2>Da, grila</h2><p>Lumea a râs de ea la lansare. Apoi a început să o recunoască din oglinda retrovizoare, de la trei sute de metri, și să se dea singură la o parte.</p><p>Un șase în linie biturbo de 530 CP trebuie să respire. Mașinile cu nas mic au, de regulă, și motive mici.</p></div></div>
+</section>
+
+<section id="spec"><div class="in">
+  <header><h2>Specul complet</h2><p>Chel înseamnă jante de serie, plastic negru și promisiunea că „urmează”. Aici nu mai urmează nimic.</p></header>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<section id="s58">
+  <img src="s/tail.webp" alt="" loading="lazy"><div id="heat"></div>
+  <div class="in">
+    <div class="t"><h2>S58, șase în linie</h2><p>Trei litri, două turbine, bloc închis. Restul lumii a trecut la patru cilindri și un difuzor. Ăsta încă trage aer, benzină și concluzii.</p>
+      <button id="rev" class="glass">Ține apăsat și turează</button>
+      <p class="sub">Pornește sunetul. E sintetizat în browser, nu înregistrat de pe mașină.</p></div>
+    <div id="dash" class="glass"><svg id="tach" viewBox="0 0 520 330" role="img" aria-label="Turometru"></svg>
+      <div id="read"><div><b id="rRpm">850</b>rot/min</div><div><b id="rCp">0</b>CP</div><div><b id="rNm">0</b>Nm</div></div></div>
+  </div>
+</section>
+
+<section id="cifre"><div class="in"><h2>Cifre care închid discuția</h2>
+  <dl>
+   <div class="glass"><dd>530<small>CP</small></dd><dt>la 6.250 rot/min, M3 Competition M xDrive</dt></div>
+   <div class="glass"><dd>650<small>Nm</small></dd><dt>de la 2.300 la 5.500 rot/min, adică mereu</dt></div>
+   <div class="glass"><dd>3,5<small>s</small></dd><dt>până la 100 km/h, cu patru uși și cumpărăturile în spate</dt></div>
+   <div class="glass"><dd>7:28<small>,760</small></dd><dt>pe Nordschleife, M3 CS. La 10,6 secunde de un M4 CSL</dt></div>
+  </dl></div></section>
+
+<section id="glaze">
+  <img src="s/top.webp" alt="M3 G80 negru mat văzut de sus, cu capotă și plafon din carbon" loading="lazy">
+  <div class="in"><div id="slab" class="glass"><h2 style="font-size:21px">Glaze la cerere</h2><p id="line" aria-live="polite">Negrul mat nu reflectă lumina. O jignește.</p>
+   <footer><button id="more">Mai dă-i glaze</button><div id="lvl"><span id="lt">Nivel: admirație decentă</span><i></i></div></footer></div></div>
+</section>
+</main>
+
+<footer><div class="in"><p>Omagiu de fan, fără legătură cu BMW. Mașina e modelată din cod în Blender după proporțiile G80 și randată în Cycles. Bodykitul, capota ventilată și eleronul sunt spec de vis, nu catalog BMW.</p>
+<p>Surse: <a href="https://www.bmw.co.uk/en/compare-bmw-models.html/M/G80/M3XC/A/content.q">BMW UK</a> pentru putere și cuplu, <a href="https://www.auto-data.net/en/bmw-m3-g80-lci-facelift-2024-competition-3.0-530hp-m-xdrive-m-steptronic-51870">auto-data.net</a> pentru 0–100, <a href="https://www.press.bmwgroup.com/global/article/detail/T0451587EN?language=en">BMW Group</a> pentru timpul pe Nordschleife.</p></div></footer>
+
+<script>
+{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,N=60;
+const PTS=/*PTS*/[[[0.11,0.528,-0.24],[0.134,0.51,0.41],[0.265,0.396,-0.09],[0.077,0.681,-0.16],[0.217,0.627,0.98],[0.4,0.402,0.97],[0.576,0.267,0.44],[0.489,0.678,0.99],[0.914,0.353,0.0],[0.883,0.595,-0.23]],[[0.099,0.534,-0.14],[0.14,0.515,0.5],[0.258,0.398,-0.01],[0.079,0.691,-0.05],[0.232,0.633,0.99],[0.421,0.403,0.99],[0.578,0.267,0.43],[0.507,0.678,0.99],[0.908,0.352,-0.09],[0.864,0.588,-0.32]],[[0.091,0.54,-0.04],[0.152,0.52,0.6],[0.259,0.405,0.07],[0.086,0.702,0.06],[0.251,0.639,0.99],[0.444,0.403,1.0],[0.58,0.267,0.42],[0.524,0.678,0.97],[0.898,0.35,-0.19],[0.841,0.581,-0.41]],[[0.093,0.558,0.07],[0.169,0.525,0.68],[0.267,0.407,0.16],[0.1,0.713,0.17],[0.274,0.645,0.98],[0.468,0.404,0.99],[0.581,0.267,0.41],[0.542,0.677,0.93],[0.884,0.349,-0.27],[0.817,0.575,-0.49]],[[0.103,0.565,0.17],[0.19,0.53,0.76],[0.278,0.409,0.24],[0.118,0.724,0.28],[0.3,0.649,0.95],[0.492,0.404,0.98],[0.581,0.267,0.39],[0.558,0.676,0.89],[0.867,0.348,-0.36],[0.79,0.57,-0.56]],[[0.118,0.572,0.28],[0.217,0.534,0.83],[0.292,0.41,0.32],[0.143,0.734,0.39],[0.33,0.654,0.91],[0.516,0.404,0.94],[0.581,0.267,0.37],[0.574,0.674,0.83],[0.847,0.346,-0.44],[0.762,0.565,-0.63]],[[0.139,0.579,0.39],[0.248,0.539,0.9],[0.309,0.412,0.4],[0.174,0.744,0.5],[0.363,0.657,0.85],[0.541,0.403,0.9],[0.579,0.267,0.34],[0.589,0.672,0.77],[0.824,0.345,-0.51],[0.732,0.56,-0.69]],[[0.166,0.585,0.5],[0.284,0.542,0.94],[0.329,0.413,0.48],[0.211,0.753,0.6],[0.398,0.66,0.78],[0.564,0.403,0.84],[0.576,0.268,0.31],[0.603,0.67,0.69],[0.8,0.344,-0.58],[0.701,0.557,-0.75]],[[0.199,0.591,0.6],[0.324,0.546,0.98],[0.351,0.414,0.55],[0.254,0.761,0.7],[0.435,0.662,0.69],[0.587,0.403,0.77],[0.573,0.268,0.28],[0.615,0.667,0.61],[0.773,0.343,-0.64],[0.668,0.553,-0.81]],[[0.238,0.597,0.7],[0.367,0.548,0.99],[0.376,0.415,0.61],[0.301,0.768,0.78],[0.473,0.663,0.6],[0.608,0.402,0.69],[0.569,0.268,0.24],[0.626,0.664,0.52],[0.745,0.343,-0.7],[0.635,0.551,-0.85]],[[0.281,0.601,0.79],[0.412,0.55,0.99],[0.403,0.416,0.67],[0.352,0.773,0.86],[0.512,0.663,0.49],[0.627,0.401,0.6],[0.564,0.268,0.2],[0.635,0.661,0.42],[0.715,0.342,-0.75],[0.602,0.549,-0.89]],[[0.329,0.605,0.86],[0.46,0.551,0.98],[0.431,0.417,0.71],[0.407,0.777,0.92],[0.55,0.663,0.37],[0.645,0.4,0.5],[0.559,0.268,0.16],[0.642,0.658,0.32],[0.684,0.341,-0.8],[0.568,0.548,-0.93]],[[0.38,0.608,0.92],[0.508,0.551,0.94],[0.461,0.417,0.75],[0.463,0.779,0.96],[0.588,0.661,0.25],[0.66,0.399,0.4],[0.553,0.268,0.12],[0.648,0.655,0.22],[0.653,0.341,-0.83],[0.534,0.547,-0.95]],[[0.434,0.61,0.96],[0.556,0.551,0.89],[0.491,0.418,0.78],[0.521,0.78,0.98],[0.624,0.659,0.13],[0.674,0.398,0.29],[0.546,0.268,0.07],[0.652,0.651,0.11],[0.62,0.34,-0.87],[0.499,0.546,-0.97]],[[0.489,0.611,0.99],[0.604,0.549,0.82],[0.521,0.417,0.79],[0.577,0.778,0.98],[0.657,0.655,0.01],[0.685,0.397,0.19],[0.539,0.268,0.03],[0.654,0.648,0.01],[0.587,0.34,-0.89],[0.465,0.547,-0.99]],[[0.544,0.611,0.99],[0.352,0.547,0.74],[0.551,0.417,0.79],[0.367,0.775,0.97],[0.689,0.651,-0.12],[0.306,0.396,0.08],[0.532,0.268,-0.02],[0.654,0.644,-0.1],[0.446,0.34,-0.91],[0.569,0.548,-1.0]],[[0.511,0.611,0.99],[0.397,0.549,0.82],[0.479,0.417,0.79],[0.423,0.778,0.98],[0.343,0.655,0.01],[0.315,0.397,0.19],[0.461,0.268,0.03],[0.346,0.648,0.01],[0.413,0.34,-0.89],[0.535,0.547,-0.99]],[[0.566,0.61,0.96],[0.444,0.551,0.89],[0.509,0.418,0.78],[0.479,0.78,0.98],[0.376,0.659,0.13],[0.326,0.398,0.29],[0.454,0.268,0.07],[0.348,0.651,0.11],[0.38,0.34,-0.87],[0.501,0.546,-0.97]],[[0.62,0.608,0.92],[0.492,0.551,0.94],[0.539,0.417,0.75],[0.537,0.779,0.96],[0.412,0.661,0.25],[0.34,0.399,0.4],[0.447,0.268,0.12],[0.352,0.655,0.22],[0.347,0.341,-0.83],[0.466,0.547,-0.95]],[[0.671,0.605,0.86],[0.54,0.551,0.98],[0.569,0.417,0.71],[0.593,0.777,0.92],[0.45,0.663,0.37],[0.355,0.4,0.5],[0.441,0.268,0.16],[0.358,0.658,0.32],[0.316,0.341,-0.8],[0.432,0.548,-0.93]],[[0.719,0.601,0.79],[0.588,0.55,0.99],[0.597,0.416,0.67],[0.648,0.773,0.86],[0.488,0.663,0.49],[0.373,0.401,0.6],[0.436,0.268,0.2],[0.365,0.661,0.42],[0.285,0.342,-0.75],[0.398,0.549,-0.89]],[[0.762,0.597,0.7],[0.633,0.548,0.99],[0.624,0.415,0.61],[0.699,0.768,0.78],[0.527,0.663,0.6],[0.392,0.402,0.69],[0.431,0.268,0.24],[0.374,0.664,0.52],[0.255,0.343,-0.7],[0.364,0.551,-0.85]],[[0.801,0.591,0.6],[0.676,0.546,0.98],[0.648,0.414,0.55],[0.746,0.761,0.7],[0.565,0.662,0.69],[0.413,0.403,0.77],[0.427,0.268,0.28],[0.385,0.667,0.61],[0.227,0.343,-0.64],[0.332,0.553,-0.81]],[[0.834,0.585,0.5],[0.716,0.542,0.94],[0.671,0.413,0.48],[0.789,0.753,0.6],[0.602,0.66,0.78],[0.436,0.403,0.84],[0.424,0.268,0.31],[0.397,0.67,0.69],[0.2,0.344,-0.58],[0.299,0.557,-0.75]],[[0.861,0.579,0.39],[0.752,0.539,0.9],[0.691,0.412,0.4],[0.826,0.744,0.5],[0.637,0.657,0.85],[0.459,0.403,0.9],[0.421,0.267,0.34],[0.411,0.672,0.77],[0.176,0.345,-0.51],[0.268,0.56,-0.69]],[[0.882,0.572,0.28],[0.783,0.534,0.83],[0.708,0.41,0.32],[0.857,0.734,0.39],[0.67,0.654,0.91],[0.483,0.404,0.94],[0.419,0.267,0.37],[0.426,0.674,0.83],[0.153,0.346,-0.44],[0.238,0.565,-0.63]],[[0.897,0.565,0.17],[0.81,0.53,0.76],[0.722,0.409,0.24],[0.881,0.724,0.28],[0.7,0.649,0.95],[0.508,0.404,0.98],[0.419,0.267,0.39],[0.442,0.676,0.89],[0.133,0.348,-0.36],[0.21,0.57,-0.56]],[[0.907,0.558,0.07],[0.831,0.525,0.68],[0.733,0.407,0.16],[0.9,0.713,0.17],[0.726,0.645,0.98],[0.532,0.404,0.99],[0.419,0.267,0.41],[0.458,0.677,0.93],[0.116,0.349,-0.27],[0.183,0.575,-0.49]],[[0.909,0.54,-0.04],[0.848,0.52,0.6],[0.741,0.405,0.07],[0.913,0.702,0.06],[0.749,0.639,0.99],[0.556,0.403,1.0],[0.42,0.267,0.42],[0.476,0.678,0.97],[0.102,0.35,-0.19],[0.159,0.581,-0.41]],[[0.901,0.534,-0.14],[0.86,0.515,0.5],[0.746,0.404,-0.01],[0.921,0.691,-0.05],[0.768,0.633,0.99],[0.579,0.403,0.99],[0.422,0.267,0.43],[0.493,0.678,0.99],[0.092,0.352,-0.09],[0.136,0.588,-0.32]],[[0.89,0.528,-0.24],[0.866,0.51,0.41],[0.735,0.396,-0.09],[0.923,0.681,-0.16],[0.783,0.627,0.98],[0.6,0.402,0.97],[0.424,0.267,0.44],[0.511,0.678,0.99],[0.086,0.353,0.0],[0.117,0.595,-0.23]],[[0.875,0.522,-0.33],[0.869,0.505,0.31],[0.726,0.395,-0.16],[0.92,0.67,-0.26],[0.795,0.621,0.95],[0.621,0.401,0.93],[0.428,0.266,0.44],[0.529,0.678,0.98],[0.085,0.355,0.1],[0.1,0.603,-0.14]],[[0.857,0.517,-0.41],[0.867,0.5,0.21],[0.715,0.393,-0.24],[0.913,0.66,-0.35],[0.802,0.615,0.92],[0.639,0.4,0.88],[0.432,0.266,0.43],[0.546,0.677,0.96],[0.088,0.357,0.2],[0.087,0.611,-0.04]],[[0.836,0.512,-0.5],[0.861,0.495,0.11],[0.702,0.392,-0.3],[0.901,0.651,-0.44],[0.806,0.609,0.87],[0.655,0.399,0.82],[0.438,0.266,0.42],[0.562,0.676,0.93],[0.097,0.358,0.3],[0.09,0.658,0.06]],[[0.813,0.507,-0.57],[0.851,0.49,0.01],[0.687,0.391,-0.37],[0.886,0.642,-0.52],[0.806,0.603,0.82],[0.669,0.398,0.75],[0.444,0.266,0.41],[0.578,0.674,0.88],[0.112,0.36,0.4],[0.107,0.667,0.18]],[[0.787,0.503,-0.64],[0.839,0.486,-0.09],[0.671,0.39,-0.43],[0.868,0.633,-0.6],[0.802,0.597,0.75],[0.681,0.397,0.67],[0.451,0.266,0.39],[0.593,0.672,0.83],[0.132,0.362,0.49],[0.13,0.677,0.29]],[[0.76,0.499,-0.71],[0.823,0.482,-0.18],[0.653,0.389,-0.49],[0.847,0.625,-0.67],[0.796,0.591,0.69],[0.691,0.396,0.59],[0.458,0.266,0.36],[0.606,0.669,0.76],[0.158,0.363,0.59],[0.159,0.686,0.4]],[[0.732,0.496,-0.77],[0.804,0.478,-0.27],[0.634,0.388,-0.54],[0.824,0.618,-0.74],[0.787,0.585,0.61],[0.698,0.395,0.49],[0.466,0.266,0.33],[0.618,0.667,0.69],[0.19,0.365,0.67],[0.195,0.694,0.51]],[[0.702,0.493,-0.82],[0.784,0.475,-0.36],[0.615,0.387,-0.58],[0.798,0.612,-0.79],[0.775,0.58,0.53],[0.703,0.393,0.4],[0.474,0.266,0.3],[0.628,0.664,0.6],[0.227,0.366,0.75],[0.235,0.701,0.62]],[[0.671,0.491,-0.86],[0.761,0.471,-0.44],[0.594,0.386,-0.63],[0.77,0.606,-0.84],[0.76,0.575,0.45],[0.705,0.392,0.3],[0.483,0.266,0.26],[0.637,0.661,0.51],[0.27,0.367,0.82],[0.282,0.708,0.71]],[[0.639,0.489,-0.9],[0.737,0.469,-0.52],[0.573,0.386,-0.66],[0.741,0.601,-0.88],[0.744,0.571,0.36],[0.705,0.391,0.2],[0.492,0.266,0.22],[0.644,0.657,0.42],[0.317,0.368,0.88],[0.332,0.713,0.8]],[[0.607,0.487,-0.94],[0.711,0.466,-0.6],[0.551,0.385,-0.69],[0.711,0.597,-0.92],[0.725,0.566,0.27],[0.703,0.39,0.1],[0.501,0.266,0.17],[0.649,0.654,0.32],[0.368,0.369,0.92],[0.387,0.717,0.87]],[[0.574,0.486,-0.96],[0.684,0.464,-0.66],[0.529,0.385,-0.71],[0.679,0.593,-0.95],[0.705,0.562,0.19],[0.698,0.388,-0.01],[0.51,0.266,0.13],[0.653,0.65,0.22],[0.422,0.37,0.94],[0.443,0.719,0.93]],[[0.54,0.486,-0.98],[0.656,0.462,-0.73],[0.507,0.385,-0.73],[0.647,0.59,-0.97],[0.684,0.559,0.09],[0.692,0.387,-0.11],[0.518,0.266,0.08],[0.654,0.647,0.11],[0.478,0.37,0.95],[0.501,0.72,0.97]],[[0.507,0.485,-0.99],[0.627,0.461,-0.78],[0.484,0.385,-0.74],[0.614,0.587,-0.99],[0.661,0.556,0.0],[0.683,0.386,-0.2],[0.527,0.266,0.03],[0.654,0.643,0.01],[0.534,0.37,0.94],[0.559,0.719,0.99]],[[0.473,0.485,-1.0],[0.597,0.459,-0.83],[0.462,0.385,-0.75],[0.58,0.585,-0.99],[0.637,0.554,-0.08],[0.327,0.385,-0.3],[0.465,0.266,-0.02],[0.652,0.64,-0.09],[0.589,0.369,0.91],[0.616,0.717,0.99]],[[0.493,0.485,-0.99],[0.373,0.461,-0.78],[0.516,0.385,-0.74],[0.386,0.587,-0.99],[0.339,0.556,0.0],[0.317,0.386,-0.2],[0.473,0.266,0.03],[0.346,0.643,0.01],[0.466,0.37,0.94],[0.441,0.719,0.99]],[[0.46,0.486,-0.98],[0.344,0.462,-0.73],[0.493,0.385,-0.73],[0.353,0.59,-0.97],[0.316,0.559,0.09],[0.308,0.387,-0.11],[0.482,0.266,0.08],[0.346,0.647,0.11],[0.522,0.37,0.95],[0.499,0.72,0.97]],[[0.426,0.486,-0.96],[0.316,0.464,-0.66],[0.471,0.385,-0.71],[0.321,0.593,-0.95],[0.295,0.562,0.19],[0.302,0.388,-0.01],[0.49,0.266,0.13],[0.347,0.65,0.22],[0.578,0.37,0.94],[0.557,0.719,0.93]],[[0.394,0.487,-0.94],[0.289,0.466,-0.6],[0.449,0.385,-0.69],[0.289,0.597,-0.92],[0.275,0.566,0.27],[0.297,0.39,0.1],[0.499,0.266,0.17],[0.351,0.654,0.32],[0.632,0.369,0.92],[0.613,0.717,0.87]],[[0.361,0.489,-0.9],[0.263,0.469,-0.52],[0.427,0.386,-0.66],[0.259,0.601,-0.88],[0.256,0.571,0.36],[0.295,0.391,0.2],[0.508,0.266,0.22],[0.356,0.657,0.42],[0.683,0.368,0.88],[0.668,0.713,0.8]],[[0.329,0.491,-0.86],[0.239,0.471,-0.44],[0.406,0.386,-0.63],[0.23,0.606,-0.84],[0.24,0.575,0.45],[0.295,0.392,0.3],[0.517,0.266,0.26],[0.363,0.661,0.51],[0.73,0.367,0.82],[0.718,0.708,0.71]],[[0.298,0.493,-0.82],[0.216,0.475,-0.36],[0.386,0.387,-0.58],[0.202,0.612,-0.79],[0.225,0.58,0.53],[0.297,0.393,0.4],[0.526,0.266,0.3],[0.372,0.664,0.6],[0.773,0.366,0.75],[0.764,0.701,0.62]],[[0.268,0.496,-0.77],[0.196,0.478,-0.27],[0.366,0.388,-0.54],[0.176,0.618,-0.74],[0.213,0.585,0.61],[0.302,0.395,0.49],[0.534,0.266,0.33],[0.382,0.667,0.69],[0.81,0.365,0.67],[0.805,0.694,0.51]],[[0.24,0.499,-0.71],[0.177,0.482,-0.18],[0.347,0.389,-0.49],[0.153,0.625,-0.67],[0.204,0.591,0.69],[0.309,0.396,0.59],[0.542,0.266,0.36],[0.394,0.669,0.76],[0.842,0.363,0.59],[0.841,0.686,0.4]],[[0.213,0.503,-0.64],[0.161,0.486,-0.09],[0.329,0.39,-0.43],[0.132,0.633,-0.6],[0.198,0.597,0.75],[0.319,0.397,0.67],[0.549,0.266,0.39],[0.407,0.672,0.83],[0.868,0.362,0.49],[0.87,0.677,0.29]],[[0.187,0.507,-0.57],[0.149,0.49,0.01],[0.313,0.391,-0.37],[0.114,0.642,-0.52],[0.194,0.603,0.82],[0.331,0.398,0.75],[0.556,0.266,0.41],[0.422,0.674,0.88],[0.888,0.36,0.4],[0.893,0.667,0.18]],[[0.164,0.512,-0.5],[0.139,0.495,0.11],[0.298,0.392,-0.3],[0.099,0.651,-0.44],[0.194,0.609,0.87],[0.345,0.399,0.82],[0.562,0.266,0.42],[0.438,0.676,0.93],[0.903,0.358,0.3],[0.91,0.658,0.06]],[[0.143,0.517,-0.41],[0.133,0.5,0.21],[0.285,0.393,-0.24],[0.087,0.66,-0.35],[0.198,0.615,0.92],[0.361,0.4,0.88],[0.568,0.266,0.43],[0.454,0.677,0.96],[0.912,0.357,0.2],[0.913,0.611,-0.04]],[[0.125,0.522,-0.33],[0.131,0.505,0.31],[0.274,0.395,-0.16],[0.08,0.67,-0.26],[0.205,0.621,0.95],[0.38,0.401,0.93],[0.572,0.266,0.44],[0.471,0.678,0.98],[0.915,0.355,0.1],[0.9,0.603,-0.14]]];
+const PARTS=[
+ ['grila','Grila','Rame din carbon','Două nări verticale cu lamele duble. Rama e carbon twill, ca să știe exact ce te depășește.'],
+ ['faruri','Faruri','DRL galben, ca la CS','Galbenul de pe M3 CS. Pe negru mat nu e lumină de zi, e avertisment.'],
+ ['capota','Capotă','Carbon la vedere, cu guri de aer','Twill 2×2 sub lac, două guri de evacuare a căldurii. Nevopsită, pentru că ar fi fost păcat.'],
+ ['splitter','Splitter','Lamă dublă și canarde','Lamă joasă, a doua lamă ridicată la colțuri, câte două canarde pe parte. Bordurile sunt acum dușmanul tău personal.'],
+ ['jante','Jante','Bronz forjat, etriere aurii','Zece spițe duble în bronz, discuri găurite și etriere aurii. Singura culoare de pe mașină și exact cât trebuie.'],
+ ['oglinzi','Oglinzi','Capace de carbon, braț dublu','Forma M cu două brațe. În ele se vede tot ce era în fața ta acum trei secunde.'],
+ ['plafon','Plafon','Carbon','Greutate scoasă din cel mai înalt punct al mașinii. Fizica zice mersi, porumbeii zic scuze.'],
+ ['praguri','Praguri','Extensii cu aripioară','Carbon pe toată lungimea, ridicat în fața roții spate. Te cureți pe pantofi înainte să urci.'],
+ ['eleron','Eleron','Coadă de rață din carbon','Urcă din capotă fără picioare și fără aripă de drift. Elegant, dar cu intenții.'],
+ ['evacuare','Evacuare','Patru țevi, difuzor cu lamele','Quad la 100 mm, așa cum a lăsat M-ul. Dacă le numeri în trafic, ești deja în spate.']];
+const TILES=[
+ ['w','wheel','Roata care strică bugetul','Bronz, aur și carbon ceramic la vedere. Se spală cu pensula, nu cu furtunul.','Jantă bronz cu etrier auriu'],
+ ['','cowl','Capota cu branhii','Două guri scot căldura. Restul e twill de care nu-ți mai iei ochii.','Capotă din carbon cu guri de aer'],
+ ['','rear','Ultima imagine','Stopuri în L, coadă de rață, patru țevi. Pozele se fac repede.','Spatele mașinii cu stopurile aprinse'],
+ ['w','side','Umeri, nu burtă','Aripi late, linie joasă, zero crom. Profilul unui om care chiar merge la sală.','Profilul lateral al mașinii']];
+$('#bento').innerHTML=TILES.map(t=>`<article class="tile ${t[0]}"><img src="s/${t[1]}.webp" alt="${t[4]}" loading="lazy"><div class="glass"><h3>${t[2]}</h3><p>${t[3]}</p></div></article>`).join('');
+$('#parts').innerHTML=PARTS.map((p,i)=>`<button data-i="${i}">${p[1]}</button>`).join('');
+
+/* ---- turntable ---- */
+const cv=$('#cv'),cx=cv.getContext('2d'),stage=$('#stage'),im=[],st={a:/*A0*/6,v:0,to:null,drag:0,auto:!calm,act:-1,last:-1};
+const mod=(a,n)=>((a%n)+n)%n;let got=0;
+const order=[];for(const s of[60,30,15,5,1])for(let i=0;i<N;i+=s)if(!order.includes((i+6)%N))order.push((i+6)%N);
+function load(k){if(k>=order.length)return;const i=order[k],o=new Image;o.onload=async()=>{try{await o.decode()}catch{}im[i]=o;got++;st.last=-1;$('#bar').style.transform=`scaleX(${got/N})`;if(got==N)$('#bar').style.opacity=0;load(k+6)};o.onerror=()=>load(k+6);o.src=`f/${String(i).padStart(2,'0')}.webp`}
+for(let k=0;k<6;k++)load(k);
+const near=i=>{for(let d=0;d<=N/2;d++){if(im[mod(i+d,N)])return mod(i+d,N);if(im[mod(i-d,N)])return mod(i-d,N)}return -1};
+const hs=PARTS.map((p,i)=>{const b=document.createElement('button');b.className='hs';b.innerHTML='<b></b>';b.setAttribute('aria-label',p[1]);b.hidden=true;b.onpointerenter=e=>e.pointerType=='mouse'&&!st.drag&&open(i,0);b.onclick=()=>open(i,0);stage.append(b);return b});
+const card=$('#card');
+function open(i,turn){st.act=i;st.auto=false;const p=PARTS[i];card.querySelector('h3').textContent=p[2];card.querySelector('p').textContent=p[3];delete card.dataset.off;
+ $$('#parts button').forEach((b,k)=>b.classList.toggle('on',k==i));hs.forEach((b,k)=>b.classList.toggle('on',k==i));
+ if(turn){let best=0,bd=-9;for(let f=0;f<N;f++){const q=PTS[f]?.[i];if(!q)continue;const d=q[2]-Math.abs(q[0]-.5)*.35;if(d>bd){bd=d;best=f}}
+  let d=mod(best-st.a+N/2,N)-N/2;st.to=st.a+d;st.v=0;if(calm){st.a=st.to;st.to=null}}}
+function shut(){st.act=-1;card.dataset.off='';$$('.on').forEach(b=>b.classList.remove('on'))}
+card.querySelector('button').onclick=shut;
+$('#parts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;const p=$('#parts');p.scrollTo({left:b.offsetLeft-p.clientWidth/2+b.clientWidth/2,behavior:calm?'auto':'smooth'});i==st.act?shut():open(i,1)};
+cv.onpointerdown=e=>{st.drag=1;st.x=e.clientX;st.auto=false;st.to=null;st.v=0;try{cv.setPointerCapture(e.pointerId)}catch{}};
+cv.onpointermove=e=>{if(!st.drag)return;const d=(e.clientX-st.x)/cv.clientWidth*N*.8;st.x=e.clientX;st.a+=d;st.v=d*.6+st.v*.4};
+cv.onpointerup=cv.onpointercancel=()=>{st.drag=0;if(calm)st.v=0};
+cv.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();st.auto=false;st.to=null;st.a+=d}};
+let seen=true;const io=new IntersectionObserver(([e])=>seen=e.isIntersecting);io.observe($('#hero'));
+let t0=0;
+function tick(t){const dt=Math.min(50,t-t0)/16.7;t0=t;requestAnimationFrame(tick);if(!seen)return;
+ if(st.to!=null){const d=st.to-st.a;st.a+=d*Math.min(1,.085*dt);if(Math.abs(d)<.05){st.a=st.to;st.to=null}}
+ else if(!st.drag){if(st.auto&&got>20)st.a+=.045*dt;st.a+=st.v*dt;st.v*=Math.pow(.94,dt);if(Math.abs(st.v)<.002)st.v=0}
+ const f=mod(Math.round(st.a),N),g=near(f);if(g<0||g===st.last)return;st.last=g;
+ cx.clearRect(0,0,1440,810);cx.drawImage(im[g],0,0,1440,810);cv.setAttribute('aria-valuenow',g*6);
+ hs.forEach((b,i)=>{const q=PTS[g]?.[i];if(!q)return;b.style.left=q[0]*100+'%';b.style.top=q[1]*100+'%';b.hidden=q[2]<.28});
+}
+requestAnimationFrame(tick);
+
+/* ---- sticla lichida: harta de refractie calculata pe marimea fiecarui panou ---- */
+const chromium=/Chrome\//.test(navigator.userAgent)&&!/iPhone|iPad/.test(navigator.userAgent);let gid=0;
+function refract(el,{bez=26,power=46,blur=3.5,round=null,zoom=0,lum=.72}={}){
+ if(!chromium)return;const id='g'+gid++,w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);if(!w||!h)return;
+ const c=document.createElement('canvas'),s=.5;c.width=w*s;c.height=h*s;const x=c.getContext('2d'),d=x.createImageData(c.width,c.height);
+ const r=Math.min(round??(parseFloat(getComputedStyle(el).borderTopLeftRadius)||20),w/2,h/2);
+ for(let j=0,k=0;j<c.height;j++)for(let i=0;i<c.width;i++,k+=4){const px=(i+.5)/s-w/2,py=(j+.5)/s-h/2,qx=Math.abs(px)-w/2+r,qy=Math.abs(py)-h/2+r,ax=Math.max(qx,0),ay=Math.max(qy,0),l=Math.hypot(ax,ay),dist=-(l+Math.min(Math.max(qx,qy),0)-r);
+  let nx,ny;if(l>0){nx=ax/l*Math.sign(px);ny=ay/l*Math.sign(py)}else if(qx>qy){nx=Math.sign(px);ny=0}else{nx=0;ny=Math.sign(py)}
+  const u=Math.max(0,1-dist/bez),m=u?1-Math.sqrt(1-Math.min(1,u*u)):0;let vx=-nx*m,vy=-ny*m;if(zoom){vx-=px/w*zoom;vy-=py/h*zoom}
+  d.data[k]=128+127*Math.max(-1,Math.min(1,vx));d.data[k+1]=128+127*Math.max(-1,Math.min(1,vy));d.data[k+2]=128;d.data[k+3]=255}
+ x.putImageData(d,0,0);const url=c.toDataURL();
+ const f=(q,m,n)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${q}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" values="${m}" result="c${n}"/>`;
+ $('#defs').insertAdjacentHTML('beforeend',`<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>${f(power*2.2,'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0',1)}${f(power*2,'0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0',2)}${f(power*1.8,'0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0',3)}<feBlend in="c1" in2="c2" mode="screen" result="e"/><feBlend in="e" in2="c3" mode="screen"/></filter>`);
+ if(el._f)document.getElementById(el._f)?.remove();el._f=id;el.style.backdropFilter=`url(#${id}) blur(${blur}px) saturate(1.5) brightness(${lum})`}
+const lens=$('#lens');
+const ro=new ResizeObserver(es=>es.forEach(e=>{clearTimeout(e.target._t);e.target._t=setTimeout(()=>refract(e.target,e.target==lens?{bez:26,power:34,blur:0,round:85,zoom:1.5,lum:1.25}:e.target.id=='rev'?{bez:22,power:30}:{}),60)}));
+$$('.glass').forEach(g=>ro.observe(g,{box:'border-box'}));
+addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;
+ for(const g of $$('.glass')){const r=g.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)continue;g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}
+ const h=$('#hero').getBoundingClientRect(),on=chromium&&!st.drag&&e.target===cv;lens.style.opacity=on?1:0;lens.style.left=e.clientX-h.left+'px';lens.style.top=e.clientY-h.top+'px';
+ if(!calm&&h.bottom>0)$('#big').style.transform=`translate(${(e.clientX/innerWidth-.5)*-26}px,${(e.clientY/innerHeight-.5)*-14}px)`},{passive:true});
+if(!calm)$$('.tile').forEach(t=>{t.onpointermove=e=>{if(e.pointerType!='mouse')return;const r=t.getBoundingClientRect();t.style.transform=`translateY(-8px) rotateX(${((e.clientY-r.top)/r.height-.5)*-6}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg)`};t.onpointerleave=()=>t.style.transform=''});
+
+/* ---- S58 ---- */
+const nm=r=>r<1000?0:r<2300?300+350*Math.sin((r-1000)/1300*Math.PI/2):r<=5500?650:cp(r)/1.35962*9549/r;
+function cp(r){if(r<1000)return 0;if(r<=5500)return nm(r)*r/9549*1.35962;if(r<6250){const a=650*5500/9549*1.35962,u=(r-5500)/750;return a+(530-a)*Math.sin(u*Math.PI/2)}return 530}
+const T=$('#tach'),P2=(a,r)=>[260+r*Math.cos(a),250+r*Math.sin(a)],ang=r=>Math.PI*(1.08+.84*0)+(r/8000)*Math.PI*.84*1+0;
+{const arc=(a,b,r)=>{const[p,q]=P2(ang(a),r),[u,v]=P2(ang(b),r);return`M${p} ${q}A${r} ${r} 0 0 1 ${u} ${v}`};
+ let s=`<defs><linearGradient id="gg"><stop stop-color="#d3a263"/><stop offset="1" stop-color="#ffd45a"/></linearGradient></defs><path d="${arc(0,8000,212)}" fill="none" stroke="#ffffff1f" stroke-width="16" stroke-linecap="round"/><path d="${arc(7200,8000,212)}" fill="none" stroke="#ff3b2f" stroke-width="16" stroke-linecap="round"/><path id="arc" d="${arc(0,8000,212)}" pathLength="100" fill="none" stroke="url(#gg)" stroke-width="16" stroke-dasharray="0 200"/>`;
+ for(let i=0;i<=8;i++){const[a,b]=P2(ang(i*1000),168);s+=`<text x="${a}" y="${b+8}" text-anchor="middle" font-size="24" font-weight="700" fill="${i>7?'#ff6a5e':'#eeece8'}">${i}</text>`}
+ for(let i=0;i<=40;i++){const[a,b]=P2(ang(i*200),196),[c,d]=P2(ang(i*200),i%5?190:184);s+=`<path d="M${a} ${b}L${c} ${d}" stroke="#ffffff${i%5?'55':'cc'}" stroke-width="2"/>`}
+ T.innerHTML=s+`<g id="ndl"><path d="M252 250L257 74h6L268 250z" fill="#ffd45a"/></g><circle cx="260" cy="250" r="26" fill="#17181b" stroke="#ffffff40"/><text x="260" y="306" text-anchor="middle" font-size="17" fill="#c4c2bd">×1000 rot/min</text>`}
+let rpm=850,hold=false,cut=0,run=false,AC,src,lp,gn,wh,whg,idleT;
+function boot(){if(AC)return AC.resume();AC=new(window.AudioContext||webkitAudioContext);const sr=AC.sampleRate,L=Math.round(sr*.12),b=AC.createBuffer(1,L*4,sr),d=b.getChannelData(0);
+ /* un ciclu = 2 rotatii = 6 aprinderi la 1000 rot/min; fiecare cilindru putin diferit */
+ const amp=[1,.9,1.05,.94,1.02,.88];for(let i=0;i<L*4;i++){let y=0;for(let c=0;c<6;c++){const p=((i/L*6-c)%6+6)%6/6,k=p*L/sr;if(k<.09)y+=amp[c]*(Math.exp(-k*75)*Math.sin(2*Math.PI*78*k)+.5*Math.exp(-k*130)*Math.sin(2*Math.PI*196*k+.6)+.16*Math.exp(-k*170)*(Math.random()*2-1))}d[i]=y*.5}
+ src=AC.createBufferSource();src.buffer=b;src.loop=true;const ws=AC.createWaveShaper(),cu=new Float32Array(1025);for(let i=0;i<1025;i++)cu[i]=Math.tanh((i/512-1)*2.4);ws.curve=cu;
+ lp=AC.createBiquadFilter();lp.type='lowpass';lp.Q.value=1.1;const lo=AC.createBiquadFilter();lo.type='lowshelf';lo.frequency.value=140;lo.gain.value=6;gn=AC.createGain();gn.gain.value=0;const co=AC.createDynamicsCompressor();
+ src.connect(ws).connect(lp).connect(lo).connect(gn).connect(co).connect(AC.destination);src.start();
+ const n=AC.createBuffer(1,sr,sr),q=n.getChannelData(0);for(let i=0;i<sr;i++)q[i]=Math.random()*2-1;wh=AC.createBufferSource();wh.buffer=n;wh.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2600;bp.Q.value=2.5;whg=AC.createGain();whg.gain.value=0;wh.connect(bp).connect(whg).connect(co);wh.start();AC._n=n;AC._o=co;AC._bp=bp}
+function pop(){if(!AC)return;const t=AC.currentTime,s=AC.createBufferSource();s.buffer=AC._n;const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900+Math.random()*900;const g=AC.createGain();g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(f).connect(g).connect(AC._o);s.start(t,Math.random()*.8,.12);flash=1}
+let flash=0,pops=0,tp=0;
+const heat=$('#heat'),arcEl=$('#arc'),nd=$('#ndl');
+function paint(){const a=(ang(rpm)+Math.PI/2)*180/Math.PI;nd.setAttribute('transform',`rotate(${a} 260 250)`);arcEl.setAttribute('stroke-dasharray',rpm/80+' 200');$('#rRpm').textContent=(Math.round(rpm/10)*10).toLocaleString('ro-RO');$('#rCp').textContent=Math.round(cp(rpm));$('#rNm').textContent=Math.round(nm(rpm));heat.style.opacity=Math.min(1,Math.max(0,(rpm-2500)/9000)+flash*.6)}
+function eng(t){const dt=Math.min(.05,(t-tp)/1000||.016);tp=t;
+ if(hold){if(cut>0){cut-=dt;rpm-=9000*dt}else{rpm+=(5200+(7200-rpm)*.9)*dt*1.05;if(rpm>=7200){rpm=7200;cut=.055;pop()}}pops=0}
+ else{if(rpm>3500&&!pops)pops=rpm>5500?5:2;rpm+=(850-rpm)*Math.min(1,2.1*dt)+(Math.random()-.5)*12;if(pops>0&&rpm<6200&&Math.random()<dt*9){pop();pops--;if(!pops)pops=-1}if(rpm<1100&&pops<0)pops=0}
+ flash*=Math.pow(.002,dt);
+ if(AC){const n=AC.currentTime,l=hold&&cut<=0?1:.35;src.playbackRate.setTargetAtTime(rpm/1000,n,.012);lp.frequency.setTargetAtTime(350+rpm*(.35+.65*l),n,.03);gn.gain.setTargetAtTime(run?(.22+.33*l*rpm/7200):0,n,run?.04:.35);whg.gain.setTargetAtTime(run&&hold?rpm/7200*.05:0,n,.12);AC._bp.frequency.setTargetAtTime(1400+rpm*.45,n,.08)}
+ paint();if(!hold&&rpm<900){idleT+=dt;if(idleT>2.2){run=false;rpm=850;paint();if(AC){gn.gain.setTargetAtTime(0,AC.currentTime,.3);whg.gain.setTargetAtTime(0,AC.currentTime,.1)}return}}else idleT=0;
+ requestAnimationFrame(eng)}
+const rv=$('#rev'),go=()=>{if(hold)return;try{boot()}catch{}hold=true;idleT=0;rv.classList.add('on');if(!run){run=true;tp=performance.now();requestAnimationFrame(eng)}},no=()=>{hold=false;rv.classList.remove('on')};
+rv.onpointerdown=e=>{try{rv.setPointerCapture(e.pointerId)}catch{}go()};rv.onpointerup=rv.onpointercancel=rv.onblur=no;rv.oncontextmenu=e=>e.preventDefault();
+rv.onkeydown=e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();go()}};rv.onkeyup=no;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)no()});
+paint();
+
+/* ---- glaze ---- */
+const G=['Negrul mat nu reflectă lumina. O jignește.','Are patru uși ca să ai martori.','M xDrive are și mod 2WD. Adică are și bun-simț, și butonul care îl oprește.','Cobori, încui, pleci trei metri și te întorci să mai verifici dacă e tot a ta.','Carbonul nu e decor. E felul politicos în care îi spui greutății că nu e invitată.','Nu are nările mari. Restul parcării respiră prost.','Vecinul nu s-a trezit de la pornire. S-a ridicat în picioare.','Portbagaj de 480 de litri. Încap exact scuzele celor rămași în spate.','Șase în linie: singura coadă la care românul stă cu plăcere.','Nu-l speli. Îl restaurezi săptămânal.','Bancheta din spate e pentru cei care au zis că grila e urâtă. Să vadă de acolo cum arată succesul.','GPS-ul nu mai zice „ați ajuns la destinație”. Zice „și acum înapoi, dar pe ocolite”.','Alții au mașină de weekend. Asta face din luni o sâmbătă cu parcare plătită.','Când îl parchezi lângă un G80 chel, celălalt își cere scuze singur.'];
+const LV=['admirație decentă','încep să mă repet','am pus-o wallpaper','am zis „bună dimineața” mașinii','caut apartament cu garaj mai mare','glaze maxim, chemați pe cineva'];
+let gi=0,gn_=0;$('#more').onclick=()=>{gi=(gi+1)%G.length;gn_++;const l=$('#line');l.classList.add('x');setTimeout(()=>{l.textContent=G[gi];l.classList.remove('x')},calm?0:220);const p=Math.min(1,gn_/12);$('#lvl i').style.setProperty('--p',8+92*p+'%');$('#lt').textContent='Nivel: '+LV[Math.min(5,Math.floor(p*5.01))]};
+}
+</script>
+</body>
+</html>

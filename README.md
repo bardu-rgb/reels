@@ -31,3 +31,7 @@ Set `voiceover` to `"vo/day1.mp3"` (the file goes in `public/vo/`).
 - A secret rival targets you each season (revealed on day 2); you can get them eliminated or make peace. The house map shows alliances and feuds.
 - On GitHub Pages it has link previews (`game/og.png`), a web app manifest and an offline service worker (`game/sw.js`).
 - Add `#debug` to the URL to auto-resolve challenges (used for automated playthroughs).
+
+## M3 G80 negru mat (interactive tribute page)
+`site/m3-g80/index.html`: 360° turntable, liquid glass panels, part hotspots and a hold-to-rev synthesized S58. Serve the folder over HTTP (it loads `f/` turntable frames and `s/` stills).
+The car is generated from code: `blender/m3-g80/` builds the body as an implicit surface (`model.py`, `wheels.py`, `tex.py`), assembles the scene (`scene.py save`), then renders (`mask.py`, `turn.py`, `stills.py`) and exports to the page (`pack.py`). Needs `bpy`, `scikit-image`, `scipy`, `pillow`; create `m f k st` next to the scripts first.
